@@ -23,8 +23,7 @@ RUN (cd simpleddc-extension && python setup.py install)
 RUN pip install --no-cache-dir -r ./ddc-mqtt/requirements.txt
 
 # Ensure the built module is available to the project
-ENV PYTHONPATH = "${PYTHONPATH}:/usr/src/app/simpleddc"
-
+ENV PYTHONPATH="${PYTHONPATH}:/usr/src/app/simpleddc"
 
 # Change the working directory to run the ddc-mqtt project
 WORKDIR /usr/src/app/ddc-mqtt
