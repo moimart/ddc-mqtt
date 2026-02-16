@@ -8,7 +8,7 @@ static PyObject* switch_to_input(PyObject* self, PyObject* args) {
     if (!PyArg_ParseTuple(args, "ii", display, input))
         return NULL;
 
-    DDCA_Display_Handle* handle = open_first_display_by_dlist();
+    DDCA_Display_Handle* handle = open_display_by_dlist(*display);
     switch_input(handle,*input);
     ddca_close_display(handle);
 
@@ -40,7 +40,7 @@ static PyMethodDef Methods[] = {
 
 static struct PyModuleDef module = {
     PyModuleDef_HEAD_INIT,
-    "simpleddc", 
+    "simpleddc",
     NULL, /* module documentation, may be NULL */
     -1,       /* size of per-interpreter state of the module,
                  or -1 if the module keeps state in global variables. */
